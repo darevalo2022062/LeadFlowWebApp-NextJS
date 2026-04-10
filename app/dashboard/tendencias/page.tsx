@@ -1,0 +1,14 @@
+// F-05: Heatmap de horas pico — se implementa en Fase 3
+export default function TendenciasPage() {
+  return (
+    <div className="space-y-4">
+      <div>
+        <h2 className="text-white text-xl font-semibold">Tendencias</h2>
+        <p className="text-gray-400 text-sm mt-0.5">Heatmap de horas pico — Próximamente</p>
+      </div>
+      <div className="bg-gray-900 border border-gray-800 rounded-xl p-12 text-center">
+        <p className="text-gray-500 text-sm">Heatmap 7×24 de leads — Fase 3</p>
+      </div>
+    </div>
+  );
+}
