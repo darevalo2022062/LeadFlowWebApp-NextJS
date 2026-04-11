@@ -112,6 +112,158 @@ export async function updateClientAction(input: UpdateClientInput): Promise<{ er
   return {};
 }
 
+// ─── Reportes mensuales ───────────────────────────────────────────────────────
+
+interface ReportInput {
+  clientId: string;
+  month: string; // YYYY-MM-01
+  executive_summary: string;
+  whats_next: string; // texto con saltos de línea → array
+  david_notes: string;
+  kpi_leads_total: number | null;
+  kpi_leads_sold: number | null;
+  kpi_conversion_rate: number | null;
+}
+
+async function getAgencyId(supabase: Awaited<ReturnType<typeof createClient>>, userId: string): Promise<string | null> {
+  const { data: agency } = await supabase
+    .from('agencies')
+    .select('id')
+    .eq('owner_id', userId)
+    .single();
+  return agency?.id ?? null;
+}
+
+export async function createReportAction(input: ReportInput): Promise<{ error?: string; id?: string }> {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: 'No autenticado' };
+
+  const agencyId = await getAgencyId(supabase, user.id);
+  if (!agencyId) return { error: 'No autorizado' };
+
+  // Verificar que el cliente pertenece a esta agencia
+  const { data: client } = await supabase
+    .from('clients')
+    .select('id')
+    .eq('id', input.clientId)
+    .eq('agency_id', agencyId)
+    .single();
+
+  if (!client) return { error: 'Cliente no encontrado' };
+
+  const whatsNextArray = input.whats_next
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const { data: report, error } = await supabase
+    .from('monthly_reports')
+    .insert({
+      client_id: input.clientId,
+      month: input.month,
+      executive_summary: input.executive_summary || null,
+      whats_next: whatsNextArray.length ? whatsNextArray : null,
+      david_notes: input.david_notes || null,
+      kpi_leads_total: input.kpi_leads_total,
+      kpi_leads_sold: input.kpi_leads_sold,
+      kpi_conversion_rate: input.kpi_conversion_rate,
+      published: false,
+    })
+    .select('id')
+    .single();
+
+  if (error) return { error: error.message };
+  return { id: report?.id };
+}
+
+export async function updateReportAction(
+  reportId: string,
+  input: Omit<ReportInput, 'clientId'> & { clientId: string },
+): Promise<{ error?: string }> {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: 'No autenticado' };
+
+  const agencyId = await getAgencyId(supabase, user.id);
+  if (!agencyId) return { error: 'No autorizado' };
+
+  const whatsNextArray = input.whats_next
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  // Verificar ownership via client
+  const { data: report } = await supabase
+    .from('monthly_reports')
+    .select('id, client_id')
+    .eq('id', reportId)
+    .single();
+
+  if (!report) return { error: 'Reporte no encontrado' };
+
+  const { data: clientCheck } = await supabase
+    .from('clients')
+    .select('id')
+    .eq('id', report.client_id)
+    .eq('agency_id', agencyId)
+    .single();
+
+  if (!clientCheck) return { error: 'No autorizado' };
+
+  const { error } = await supabase
+    .from('monthly_reports')
+    .update({
+      executive_summary: input.executive_summary || null,
+      whats_next: whatsNextArray.length ? whatsNextArray : null,
+      david_notes: input.david_notes || null,
+      kpi_leads_total: input.kpi_leads_total,
+      kpi_leads_sold: input.kpi_leads_sold,
+      kpi_conversion_rate: input.kpi_conversion_rate,
+    })
+    .eq('id', reportId);
+
+  if (error) return { error: error.message };
+  return {};
+}
+
+export async function publishReportAction(reportId: string, publish: boolean): Promise<{ error?: string }> {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: 'No autenticado' };
+
+  const agencyId = await getAgencyId(supabase, user.id);
+  if (!agencyId) return { error: 'No autorizado' };
+
+  const { data: report } = await supabase
+    .from('monthly_reports')
+    .select('client_id')
+    .eq('id', reportId)
+    .single();
+
+  if (!report) return { error: 'Reporte no encontrado' };
+
+  const { data: clientCheck } = await supabase
+    .from('clients')
+    .select('id')
+    .eq('id', report.client_id)
+    .eq('agency_id', agencyId)
+    .single();
+
+  if (!clientCheck) return { error: 'No autorizado' };
+
+  const { error } = await supabase
+    .from('monthly_reports')
+    .update({
+      published: publish,
+      published_at: publish ? new Date().toISOString() : null,
+    })
+    .eq('id', reportId);
+
+  if (error) return { error: error.message };
+  return {};
+}
+
 export async function resetPasswordAction(clientId: string, newPassword: string): Promise<{ error?: string }> {
   if (newPassword.length < 8) return { error: 'La contraseña debe tener al menos 8 caracteres' };
 
