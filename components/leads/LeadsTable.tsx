@@ -16,6 +16,33 @@ const STATUS_OPTIONS: { value: LeadStatus; label: string }[] = [
   { value: 'returned', label: 'Devuelto' },
 ];
 
+type DateRange = 'all' | 'today' | '7days' | 'month';
+
+const DATE_RANGE_OPTIONS: { value: DateRange; label: string }[] = [
+  { value: 'all', label: 'Todo' },
+  { value: 'today', label: 'Hoy' },
+  { value: '7days', label: '7 días' },
+  { value: 'month', label: 'Este mes' },
+];
+
+function isInRange(dateString: string, range: DateRange): boolean {
+  if (range === 'all') return true;
+  const date = new Date(dateString);
+  const now = new Date();
+  if (range === 'today') {
+    return date.toDateString() === now.toDateString();
+  }
+  if (range === '7days') {
+    const cutoff = new Date(now);
+    cutoff.setDate(now.getDate() - 7);
+    return date >= cutoff;
+  }
+  if (range === 'month') {
+    return date.getMonth() === now.getMonth() && date.getFullYear() === now.getFullYear();
+  }
+  return true;
+}
+
 interface Props {
   clientId: string;
   initialLeads: Lead[];
@@ -25,6 +52,7 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<LeadStatus | 'all'>('all');
+  const [dateRange, setDateRange] = useState<DateRange>('all');
   const [notesLead, setNotesLead] = useState<Lead | null>(null);
   const supabase = createClient();
 
@@ -89,7 +117,8 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
       lead.phone.includes(search);
     const matchesStatus =
       statusFilter === 'all' || lead.status === statusFilter;
-    return matchesSearch && matchesStatus;
+    const matchesDate = isInRange(lead.received_at, dateRange);
+    return matchesSearch && matchesStatus && matchesDate;
   });
 
   return (
@@ -135,13 +164,32 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
         </div>
       </div>
 
+      {/* Filtro de fecha */}
+      <div className="flex gap-1.5 items-center">
+        <span className="text-xs text-stone-400 dark:text-stone-500 mr-1">Período:</span>
+        {DATE_RANGE_OPTIONS.map((opt) => (
+          <button
+            key={opt.value}
+            onClick={() => setDateRange(opt.value)}
+            className={cn(
+              'px-3 py-1.5 rounded-lg text-xs font-medium transition-colors',
+              dateRange === opt.value
+                ? 'bg-brand text-white'
+                : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800',
+            )}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+
       {/* Tabla */}
       <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl overflow-hidden">
         {filtered.length === 0 ? (
           <div className="text-center py-16">
             <p className="text-stone-500 text-sm">
               {search || statusFilter !== 'all'
-                ? 'Sin resultados para este filtro'
+                ? 'Sin resultados para este filtro o período'
                 : 'Aún no hay leads. Llegarán automáticamente al activar tu campaña.'}
             </p>
           </div>

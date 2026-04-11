@@ -67,3 +67,81 @@ export async function createClientAction(input: CreateClientInput): Promise<{ er
 
   return {};
 }
+
+interface UpdateClientInput {
+  clientId: string;
+  business_name: string;
+  business_type: string;
+  plan: string;
+  status: string;
+  whatsapp_notify: string;
+  wa_phone_number: string;
+  wa_phone_number_id: string;
+  meta_ad_account: string;
+}
+
+export async function updateClientAction(input: UpdateClientInput): Promise<{ error?: string }> {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: 'No autenticado' };
+
+  const { data: agency } = await supabase
+    .from('agencies')
+    .select('id')
+    .eq('owner_id', user.id)
+    .single();
+
+  if (!agency) return { error: 'No autorizado' };
+
+  const { error } = await supabase
+    .from('clients')
+    .update({
+      business_name: input.business_name,
+      business_type: input.business_type,
+      plan: input.plan,
+      status: input.status,
+      whatsapp_notify: input.whatsapp_notify || null,
+      wa_phone_number: input.wa_phone_number || null,
+      wa_phone_number_id: input.wa_phone_number_id || null,
+      meta_ad_account: input.meta_ad_account || null,
+    })
+    .eq('id', input.clientId)
+    .eq('agency_id', agency.id); // RLS extra: solo clientes de esta agencia
+
+  if (error) return { error: error.message };
+  return {};
+}
+
+export async function resetPasswordAction(clientId: string, newPassword: string): Promise<{ error?: string }> {
+  if (newPassword.length < 8) return { error: 'La contraseña debe tener al menos 8 caracteres' };
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: 'No autenticado' };
+
+  const { data: agency } = await supabase
+    .from('agencies')
+    .select('id')
+    .eq('owner_id', user.id)
+    .single();
+
+  if (!agency) return { error: 'No autorizado' };
+
+  // Obtener el user_id del cliente (verificando que pertenece a esta agencia)
+  const { data: client } = await supabase
+    .from('clients')
+    .select('user_id')
+    .eq('id', clientId)
+    .eq('agency_id', agency.id)
+    .single();
+
+  if (!client?.user_id) return { error: 'Cliente no encontrado' };
+
+  const admin = createAdminClient();
+  const { error } = await admin.auth.admin.updateUserById(client.user_id, {
+    password: newPassword,
+  });
+
+  if (error) return { error: error.message };
+  return {};
+}

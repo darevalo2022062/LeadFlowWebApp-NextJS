@@ -26,8 +26,8 @@ export default async function LeadsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-white text-xl font-semibold">Leads en tiempo real</h2>
-        <p className="text-stone-400 text-sm mt-0.5">
+        <h2 className="text-stone-900 dark:text-white text-xl font-semibold">Leads en tiempo real</h2>
+        <p className="text-stone-500 dark:text-stone-400 text-sm mt-0.5">
           Actualizados automáticamente al llegar
         </p>
       </div>

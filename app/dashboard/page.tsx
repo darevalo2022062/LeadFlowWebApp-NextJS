@@ -72,8 +72,8 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6 max-w-5xl">
       <div>
-        <h2 className="text-white text-xl font-semibold">Resumen del mes</h2>
-        <p className="text-stone-400 text-sm mt-0.5">
+        <h2 className="text-stone-900 dark:text-white text-xl font-semibold">Resumen del mes</h2>
+        <p className="text-stone-500 dark:text-stone-400 text-sm mt-0.5">
           {now.toLocaleDateString('es-GT', { month: 'long', year: 'numeric' })}
         </p>
       </div>
