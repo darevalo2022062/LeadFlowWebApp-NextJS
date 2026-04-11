@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import KPICards from '@/components/dashboard/KPICards';
 import ResponseTimeCard from '@/components/dashboard/ResponseTimeCard';
 import WeeklyInsightBanner from '@/components/dashboard/WeeklyInsightBanner';
+import DailyLeadsChart from '@/components/dashboard/DailyLeadsChart';
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -28,6 +29,7 @@ export default async function DashboardPage() {
     { count: leadsLastMonth },
     { count: soldThisMonth },
     responseTimeResult,
+    dailyLeadsResult,
     weeklyInsight,
   ] = await Promise.all([
     supabase.from('leads').select('*', { count: 'exact', head: true })
@@ -46,6 +48,12 @@ export default async function DashboardPage() {
 
     // Tiempo promedio de respuesta en minutos (solo leads con first_reply_at)
     supabase.rpc('avg_response_time_minutes', { p_client_id: client.id, p_start: startOfMonth }),
+
+    // Leads diarios para gráfica de barras
+    supabase.rpc('get_daily_leads', {
+      p_client_id: client.id,
+      p_start: new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0],
+    }),
 
     // Insight semanal (solo Enterprise)
     client.plan === 'enterprise'
@@ -68,6 +76,18 @@ export default async function DashboardPage() {
     : null;
 
   const avgResponseMinutes: number | null = responseTimeResult.data ?? null;
+
+  // Construir array completo de días del mes (rellenar días sin leads con 0)
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const dailyMap = new Map<number, number>(
+    (dailyLeadsResult.data as Array<{ lead_date: string; lead_count: number }> | null)?.map(
+      (row) => [new Date(row.lead_date + 'T12:00:00').getDate(), Number(row.lead_count)]
+    ) ?? []
+  );
+  const dailyLeads = Array.from({ length: daysInMonth }, (_, i) => ({
+    day: i + 1,
+    leads: dailyMap.get(i + 1) ?? 0,
+  }));
 
   return (
     <div className="space-y-6 max-w-5xl">
@@ -96,6 +116,14 @@ export default async function DashboardPage() {
 
       {/* Tiempo de respuesta */}
       <ResponseTimeCard avgMinutes={avgResponseMinutes} />
+
+      {/* Gráfica de leads diarios */}
+      <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl p-5">
+        <p className="text-stone-500 dark:text-stone-400 text-xs font-medium uppercase tracking-wide mb-4">
+          Leads por día — {now.toLocaleDateString('es-GT', { month: 'long', year: 'numeric' })}
+        </p>
+        <DailyLeadsChart data={dailyLeads} />
+      </div>
     </div>
   );
 }
