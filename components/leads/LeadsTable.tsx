@@ -101,7 +101,7 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
           placeholder="Buscar por nombre o teléfono..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="bg-gray-900 border border-gray-700 text-white rounded-lg px-3 py-2 text-sm placeholder-gray-500 focus:outline-none focus:border-indigo-500 w-64"
+          className="bg-stone-900 border border-stone-700 text-white rounded-lg px-3 py-2 text-sm placeholder-gray-500 focus:outline-none focus:border-orange-500 w-64"
         />
         <div className="flex gap-1.5">
           <button
@@ -109,8 +109,8 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
             className={cn(
               'px-3 py-1.5 rounded-lg text-xs font-medium transition-colors',
               statusFilter === 'all'
-                ? 'bg-gray-700 text-white'
-                : 'text-gray-400 hover:text-white',
+                ? 'bg-stone-200 text-stone-900 dark:bg-stone-700 dark:text-white'
+                : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white',
             )}
           >
             Todos ({leads.length})
@@ -124,8 +124,8 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
                 className={cn(
                   'px-3 py-1.5 rounded-lg text-xs font-medium transition-colors',
                   statusFilter === opt.value
-                    ? 'bg-gray-700 text-white'
-                    : 'text-gray-400 hover:text-white',
+                    ? 'bg-stone-200 text-stone-900 dark:bg-stone-700 dark:text-white'
+                    : 'text-stone-500 hover:text-stone-900 dark:text-stone-400 dark:hover:text-white',
                 )}
               >
                 {opt.label} ({count})
@@ -136,10 +136,10 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
       </div>
 
       {/* Tabla */}
-      <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+      <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl overflow-hidden">
         {filtered.length === 0 ? (
           <div className="text-center py-16">
-            <p className="text-gray-500 text-sm">
+            <p className="text-stone-500 text-sm">
               {search || statusFilter !== 'all'
                 ? 'Sin resultados para este filtro'
                 : 'Aún no hay leads. Llegarán automáticamente al activar tu campaña.'}
@@ -149,40 +149,40 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-800">
-                  <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase tracking-wide">
+                <tr className="border-b border-stone-200 dark:border-stone-800">
+                  <th className="text-left px-4 py-3 text-xs text-stone-500 dark:text-stone-500 font-medium uppercase tracking-wide">
                     Lead
                   </th>
-                  <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase tracking-wide">
+                  <th className="text-left px-4 py-3 text-xs text-stone-500 dark:text-stone-500 font-medium uppercase tracking-wide">
                     Anuncio
                   </th>
-                  <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase tracking-wide">
+                  <th className="text-left px-4 py-3 text-xs text-stone-500 dark:text-stone-500 font-medium uppercase tracking-wide">
                     Llegó
                   </th>
-                  <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase tracking-wide">
+                  <th className="text-left px-4 py-3 text-xs text-stone-500 dark:text-stone-500 font-medium uppercase tracking-wide">
                     Estado
                   </th>
-                  <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase tracking-wide">
+                  <th className="text-left px-4 py-3 text-xs text-stone-500 dark:text-stone-500 font-medium uppercase tracking-wide">
                     Notas
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-800">
+              <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
                 {filtered.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-gray-800/50 transition-colors">
+                  <tr key={lead.id} className="hover:bg-stone-50 dark:hover:bg-stone-800/50 transition-colors">
                     {/* Lead info */}
                     <td className="px-4 py-3">
                       <div className="flex items-start gap-2">
                         <LeadPriorityDot priority={lead.priority} />
                         <div>
-                          <p className="text-white text-sm font-medium">
+                          <p className="text-stone-900 dark:text-white text-sm font-medium">
                             {lead.name || 'Sin nombre'}
                           </p>
                           <a
                             href={whatsappLink(lead.phone)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-indigo-400 hover:text-indigo-300 text-xs transition-colors flex items-center gap-1"
+                            className="text-brand hover:text-brand-hover text-xs transition-colors flex items-center gap-1"
                           >
                             {formatPhone(lead.phone)}
                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -190,7 +190,7 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
                             </svg>
                           </a>
                           {lead.first_message && (
-                            <p className="text-gray-500 text-xs mt-0.5 max-w-xs truncate">
+                            <p className="text-stone-500 text-xs mt-0.5 max-w-xs truncate">
                               {lead.first_message}
                             </p>
                           )}
@@ -200,14 +200,14 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
 
                     {/* Anuncio */}
                     <td className="px-4 py-3">
-                      <span className="text-gray-300 text-sm">
+                      <span className="text-stone-700 dark:text-stone-300 text-sm">
                         {lead.ad_headline || '—'}
                       </span>
                     </td>
 
                     {/* Timestamp */}
                     <td className="px-4 py-3">
-                      <span className="text-gray-400 text-sm" title={formatDate(lead.received_at)}>
+                      <span className="text-stone-500 dark:text-stone-400 text-sm" title={formatDate(lead.received_at)}>
                         {timeAgo(lead.received_at)}
                       </span>
                     </td>
@@ -219,13 +219,13 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
                         onChange={(e) =>
                           updateStatus(lead.id, e.target.value as LeadStatus)
                         }
-                        className="bg-transparent border-0 text-sm cursor-pointer focus:outline-none"
+                        className="bg-transparent border-0 text-stone-900 dark:text-white text-sm cursor-pointer focus:outline-none"
                       >
                         {STATUS_OPTIONS.map((opt) => (
                           <option
                             key={opt.value}
                             value={opt.value}
-                            className="bg-gray-800 text-white"
+                            className="bg-white dark:bg-stone-800 text-stone-900 dark:text-white"
                           >
                             {opt.label}
                           </option>
@@ -240,7 +240,7 @@ export default function LeadsTable({ clientId, initialLeads }: Props) {
                     <td className="px-4 py-3">
                       <button
                         onClick={() => setNotesLead(lead)}
-                        className="text-gray-500 hover:text-white transition-colors text-xs flex items-center gap-1"
+                        className="text-stone-400 hover:text-stone-900 dark:text-stone-500 dark:hover:text-white transition-colors text-xs flex items-center gap-1"
                       >
                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />

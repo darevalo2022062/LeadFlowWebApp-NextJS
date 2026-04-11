@@ -6,7 +6,7 @@ export default function LeadPriorityDot({
 }: {
   priority: LeadPriority | null;
 }) {
-  if (!priority) return <div className="w-2 h-2 rounded-full bg-gray-700 mt-1.5 flex-shrink-0" />;
+  if (!priority) return <div className="w-2 h-2 rounded-full bg-stone-700 mt-1.5 flex-shrink-0" />;
 
   return (
     <div

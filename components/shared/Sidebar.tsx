@@ -72,16 +72,16 @@ export default function Sidebar({ plan }: { plan: ClientPlan }) {
   const pathname = usePathname();
 
   return (
-    <aside className="w-56 bg-gray-900 border-r border-gray-800 flex flex-col">
+    <aside className="w-56 bg-white border-r border-stone-200 dark:bg-stone-900 dark:border-stone-800 flex flex-col">
       {/* Logo */}
-      <div className="h-14 flex items-center px-4 border-b border-gray-800">
+      <div className="h-14 flex items-center px-4 border-b border-stone-200 dark:border-stone-800">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-indigo-500 rounded-lg flex items-center justify-center flex-shrink-0">
+          <div className="w-7 h-7 bg-brand rounded-lg flex items-center justify-center flex-shrink-0">
             <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </div>
-          <span className="text-white font-semibold text-sm">LeadFlow</span>
+          <span className="text-stone-900 dark:text-white font-semibold text-sm">LeadFlow</span>
         </div>
       </div>
 
@@ -102,8 +102,8 @@ export default function Sidebar({ plan }: { plan: ClientPlan }) {
                 className={cn(
                   'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors',
                   isActive
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-gray-400 hover:text-white hover:bg-gray-800',
+                    ? 'bg-brand text-white'
+                    : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-white dark:hover:bg-stone-800',
                 )}
               >
                 {item.icon}
@@ -114,15 +114,15 @@ export default function Sidebar({ plan }: { plan: ClientPlan }) {
       </nav>
 
       {/* Plan badge */}
-      <div className="p-3 border-t border-gray-800">
+      <div className="p-3 border-t border-stone-200 dark:border-stone-800">
         <div className="flex items-center gap-2 px-3 py-2">
-          <span className="text-xs text-gray-500">Plan</span>
+          <span className="text-xs text-stone-500">Plan</span>
           <span
             className={cn(
               'text-xs font-medium px-1.5 py-0.5 rounded',
-              plan === 'enterprise' && 'bg-amber-500/10 text-amber-400',
-              plan === 'pro' && 'bg-indigo-500/10 text-indigo-400',
-              plan === 'base' && 'bg-gray-700 text-gray-300',
+              plan === 'enterprise' && 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+              plan === 'pro' && 'bg-brand/10 text-brand',
+              plan === 'base' && 'bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300',
             )}
           >
             {plan.charAt(0).toUpperCase() + plan.slice(1)}

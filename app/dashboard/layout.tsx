@@ -37,7 +37,7 @@ export default async function DashboardLayout({
       <Sidebar plan={client?.plan || 'base'} />
       <div className="flex-1 flex flex-col overflow-hidden">
         <TopBar businessName={client?.business_name || ''} />
-        <main className="flex-1 overflow-auto bg-gray-950 p-6">
+        <main className="flex-1 overflow-auto bg-stone-50 dark:bg-stone-950 p-6">
           {children}
         </main>
       </div>

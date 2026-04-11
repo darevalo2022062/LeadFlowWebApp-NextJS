@@ -16,10 +16,10 @@ export default function ResponseTimeCard({
   const isOk = avgMinutes !== null && avgMinutes > 60 && avgMinutes <= 180;
 
   return (
-    <div className="bg-gray-900 border border-gray-800 rounded-xl p-5">
+    <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl p-5">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-gray-400 text-xs font-medium uppercase tracking-wide mb-2">
+          <p className="text-stone-500 dark:text-stone-400 text-xs font-medium uppercase tracking-wide mb-2">
             Tiempo promedio de respuesta
           </p>
           {avgMinutes !== null ? (
@@ -32,7 +32,7 @@ export default function ResponseTimeCard({
               >
                 {formatMinutes(avgMinutes)}
               </p>
-              <p className="text-gray-500 text-xs">
+              <p className="text-stone-500 dark:text-stone-500 text-xs">
                 {isGood
                   ? 'Excelente — respondiendo rápido'
                   : isOk
@@ -41,7 +41,7 @@ export default function ResponseTimeCard({
               </p>
             </>
           ) : (
-            <p className="text-gray-500 text-sm">Sin datos suficientes aún</p>
+            <p className="text-stone-400 dark:text-stone-500 text-sm">Sin datos suficientes aún</p>
           )}
         </div>
         <div

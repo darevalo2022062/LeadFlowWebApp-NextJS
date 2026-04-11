@@ -25,7 +25,7 @@ export default function KPICards({
           : 'Primer mes',
       subColor:
         vsLastMonth === null
-          ? 'text-gray-500'
+          ? 'text-stone-500'
           : vsLastMonth >= 0
           ? 'text-green-400'
           : 'text-red-400',
@@ -34,7 +34,7 @@ export default function KPICards({
       label: 'Vendidos',
       value: soldThisMonth.toString(),
       sub: 'Este mes',
-      subColor: 'text-gray-500',
+      subColor: 'text-stone-500',
     },
     {
       label: 'Tasa de conversión',
@@ -54,12 +54,12 @@ export default function KPICards({
       {kpis.map((kpi) => (
         <div
           key={kpi.label}
-          className="bg-gray-900 border border-gray-800 rounded-xl p-5"
+          className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl p-5"
         >
-          <p className="text-gray-400 text-xs font-medium uppercase tracking-wide mb-2">
+          <p className="text-stone-500 dark:text-stone-400 text-xs font-medium uppercase tracking-wide mb-2">
             {kpi.label}
           </p>
-          <p className="text-white text-3xl font-bold mb-1">{kpi.value}</p>
+          <p className="text-stone-900 dark:text-white text-3xl font-bold mb-1">{kpi.value}</p>
           <p className={cn('text-xs', kpi.subColor)}>{kpi.sub}</p>
         </div>
       ))}

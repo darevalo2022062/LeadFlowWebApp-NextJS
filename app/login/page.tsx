@@ -30,26 +30,26 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-stone-100 dark:bg-stone-950 flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center">
               <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
             <span className="text-white text-xl font-semibold">LeadFlow</span>
           </div>
-          <p className="text-gray-400 text-sm">Tu portal de leads en tiempo real</p>
+          <p className="text-stone-400 text-sm">Tu portal de leads en tiempo real</p>
         </div>
 
-        <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
-          <h1 className="text-white font-semibold text-lg mb-6">Iniciar sesión</h1>
+        <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-2xl p-6">
+          <h1 className="text-stone-900 dark:text-white font-semibold text-lg mb-6">Iniciar sesión</h1>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm text-gray-400 mb-1.5">Email</label>
+              <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">Email</label>
               <input
                 type="email"
                 value={email}
@@ -57,12 +57,12 @@ export default function LoginPage() {
                 placeholder="tu@email.com"
                 required
                 autoComplete="email"
-                className="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2.5 text-sm placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
+                className="w-full bg-stone-50 border border-stone-300 text-stone-900 dark:bg-stone-800 dark:border-stone-700 dark:text-white rounded-lg px-3 py-2.5 text-sm placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-sm text-gray-400 mb-1.5">Contraseña</label>
+              <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">Contraseña</label>
               <input
                 type="password"
                 value={password}
@@ -70,7 +70,7 @@ export default function LoginPage() {
                 placeholder="••••••••"
                 required
                 autoComplete="current-password"
-                className="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2.5 text-sm placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-colors"
+                className="w-full bg-stone-50 border border-stone-300 text-stone-900 dark:bg-stone-800 dark:border-stone-700 dark:text-white rounded-lg px-3 py-2.5 text-sm placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors"
               />
             </div>
 
@@ -81,14 +81,14 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 disabled:cursor-not-allowed text-white font-medium py-2.5 px-4 rounded-lg text-sm transition-colors"
+              className="w-full bg-brand hover:bg-brand-hover text-white font-medium py-2.5 px-4 rounded-lg text-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? 'Entrando...' : 'Entrar'}
             </button>
           </form>
         </div>
 
-        <p className="text-center text-gray-600 text-xs mt-6">
+        <p className="text-center text-stone-500 dark:text-stone-600 text-xs mt-6">
           Solo clientes de la agencia tienen acceso
         </p>
       </div>

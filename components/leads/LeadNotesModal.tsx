@@ -21,17 +21,17 @@ export default function LeadNotesModal({ lead, onClose, onSave }: Props) {
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-      <div className="bg-gray-900 border border-gray-800 rounded-2xl w-full max-w-md">
-        <div className="flex items-center justify-between p-5 border-b border-gray-800">
+      <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-2xl w-full max-w-md">
+        <div className="flex items-center justify-between p-5 border-b border-stone-200 dark:border-stone-800">
           <div>
-            <h3 className="text-white font-semibold">
+            <h3 className="text-stone-900 dark:text-white font-semibold">
               {lead.name || lead.phone}
             </h3>
-            <p className="text-gray-400 text-sm">{lead.first_message}</p>
+            <p className="text-stone-500 dark:text-stone-400 text-sm">{lead.first_message}</p>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-white transition-colors"
+            className="text-stone-400 hover:text-stone-900 dark:text-stone-500 dark:hover:text-white transition-colors"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -40,27 +40,27 @@ export default function LeadNotesModal({ lead, onClose, onSave }: Props) {
         </div>
 
         <div className="p-5">
-          <label className="block text-sm text-gray-400 mb-2">Notas</label>
+          <label className="block text-sm text-stone-600 dark:text-stone-400 mb-2">Notas</label>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Agrega notas sobre este lead..."
             rows={4}
-            className="w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2 text-sm placeholder-gray-500 focus:outline-none focus:border-indigo-500 resize-none"
+            className="w-full bg-stone-50 border border-stone-300 text-stone-900 dark:bg-stone-800 dark:border-stone-700 dark:text-white rounded-lg px-3 py-2 text-sm placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:border-brand resize-none"
           />
         </div>
 
         <div className="flex gap-3 p-5 pt-0">
           <button
             onClick={onClose}
-            className="flex-1 py-2 rounded-lg border border-gray-700 text-gray-300 hover:text-white text-sm transition-colors"
+            className="flex-1 py-2 rounded-lg border border-stone-300 text-stone-600 hover:text-stone-900 dark:border-stone-700 dark:text-stone-300 dark:hover:text-white text-sm transition-colors"
           >
             Cancelar
           </button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex-1 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white text-sm font-medium transition-colors"
+            className="flex-1 py-2 rounded-lg bg-brand hover:bg-brand-hover disabled:opacity-60 text-white text-sm font-medium transition-colors"
           >
             {saving ? 'Guardando...' : 'Guardar'}
           </button>

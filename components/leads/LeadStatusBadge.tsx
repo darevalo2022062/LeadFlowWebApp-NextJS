@@ -5,7 +5,7 @@ const STATUS_CONFIG: Record<LeadStatus, { label: string; className: string }> = 
   new:       { label: 'Nuevo',      className: 'bg-red-500/10 text-red-400' },
   qualified: { label: 'Calificado', className: 'bg-yellow-500/10 text-yellow-400' },
   sold:      { label: 'Vendido',    className: 'bg-green-500/10 text-green-400' },
-  cancelled: { label: 'Cancelado',  className: 'bg-gray-700 text-gray-400' },
+  cancelled: { label: 'Cancelado',  className: 'bg-stone-700 text-stone-400' },
   returned:  { label: 'Devuelto',   className: 'bg-orange-500/10 text-orange-400' },
 };
 

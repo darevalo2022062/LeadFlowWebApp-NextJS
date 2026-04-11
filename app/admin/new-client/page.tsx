@@ -20,7 +20,7 @@ const PLANS = [
   { value: 'enterprise', label: 'Enterprise — $997/mes', description: 'Todo Pro + insight semanal + archivo completo' },
 ];
 
-const INPUT = 'w-full bg-gray-800 border border-gray-700 text-white rounded-lg px-3 py-2.5 text-sm placeholder-gray-500 focus:outline-none focus:border-indigo-500';
+const INPUT = 'w-full bg-stone-50 border border-stone-300 text-stone-900 dark:bg-stone-800 dark:border-stone-700 dark:text-white rounded-lg px-3 py-2.5 text-sm placeholder-stone-400 dark:placeholder-stone-500 focus:outline-none focus:border-brand';
 
 export default function NewClientPage() {
   const router = useRouter();
@@ -65,21 +65,21 @@ export default function NewClientPage() {
   return (
     <div className="max-w-lg">
       <div className="mb-6">
-        <h2 className="text-white text-xl font-semibold">Nuevo cliente</h2>
-        <p className="text-gray-400 text-sm mt-0.5">
+        <h2 className="text-stone-900 dark:text-white text-xl font-semibold">Nuevo cliente</h2>
+        <p className="text-stone-400 text-sm mt-0.5">
           Crea el portal y asigna las credenciales de acceso.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Negocio */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 space-y-4">
-          <h3 className="text-white text-sm font-medium border-b border-gray-800 pb-3 -mx-5 px-5">
+        <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl p-5 space-y-4">
+          <h3 className="text-stone-900 dark:text-white text-sm font-medium border-b border-stone-200 dark:border-stone-800 pb-3 -mx-5 px-5">
             Información del negocio
           </h3>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1.5">Nombre del negocio *</label>
+            <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">Nombre del negocio *</label>
             <input
               type="text"
               value={form.business_name}
@@ -91,7 +91,7 @@ export default function NewClientPage() {
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1.5">Tipo de negocio</label>
+            <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">Tipo de negocio</label>
             <select
               value={form.business_type}
               onChange={(e) => update('business_type', e.target.value)}
@@ -105,13 +105,13 @@ export default function NewClientPage() {
         </div>
 
         {/* Acceso */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 space-y-4">
-          <h3 className="text-white text-sm font-medium border-b border-gray-800 pb-3 -mx-5 px-5">
+        <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl p-5 space-y-4">
+          <h3 className="text-stone-900 dark:text-white text-sm font-medium border-b border-stone-200 dark:border-stone-800 pb-3 -mx-5 px-5">
             Acceso al portal
           </h3>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1.5">Email *</label>
+            <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">Email *</label>
             <input
               type="email"
               value={form.contact_email}
@@ -123,7 +123,7 @@ export default function NewClientPage() {
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1.5">Contraseña inicial *</label>
+            <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">Contraseña inicial *</label>
             <input
               type="text"
               value={form.password}
@@ -132,15 +132,15 @@ export default function NewClientPage() {
               required
               className={INPUT}
             />
-            <p className="text-gray-600 text-xs mt-1">
+            <p className="text-stone-400 dark:text-stone-600 text-xs mt-1">
               Compártela con el cliente de forma segura (ej. WhatsApp). Pueden cambiarla después.
             </p>
           </div>
         </div>
 
         {/* Plan */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 space-y-4">
-          <h3 className="text-white text-sm font-medium border-b border-gray-800 pb-3 -mx-5 px-5">
+        <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl p-5 space-y-4">
+          <h3 className="text-stone-900 dark:text-white text-sm font-medium border-b border-stone-200 dark:border-stone-800 pb-3 -mx-5 px-5">
             Plan
           </h3>
           <div className="space-y-2">
@@ -149,8 +149,8 @@ export default function NewClientPage() {
                 key={plan.value}
                 className={`flex items-start gap-3 p-3 rounded-lg cursor-pointer border transition-colors ${
                   form.plan === plan.value
-                    ? 'border-indigo-500 bg-indigo-600/10'
-                    : 'border-gray-700 hover:border-gray-600'
+                    ? 'border-brand bg-brand/10'
+                    : 'border-stone-300 hover:border-stone-400 dark:border-stone-700 dark:hover:border-stone-600'
                 }`}
               >
                 <input
@@ -162,8 +162,8 @@ export default function NewClientPage() {
                   className="mt-0.5"
                 />
                 <div>
-                  <p className="text-white text-sm font-medium">{plan.label}</p>
-                  <p className="text-gray-400 text-xs">{plan.description}</p>
+                  <p className="text-stone-900 dark:text-white text-sm font-medium">{plan.label}</p>
+                  <p className="text-stone-500 dark:text-stone-400 text-xs">{plan.description}</p>
                 </div>
               </label>
             ))}
@@ -171,13 +171,13 @@ export default function NewClientPage() {
         </div>
 
         {/* Meta / WhatsApp */}
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 space-y-4">
-          <h3 className="text-white text-sm font-medium border-b border-gray-800 pb-3 -mx-5 px-5">
+        <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl p-5 space-y-4">
+          <h3 className="text-stone-900 dark:text-white text-sm font-medium border-b border-stone-200 dark:border-stone-800 pb-3 -mx-5 px-5">
             Configuración Meta / WhatsApp
           </h3>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1.5">WhatsApp para notificaciones</label>
+            <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">WhatsApp para notificaciones</label>
             <input
               type="text"
               value={form.whatsapp_notify}
@@ -185,11 +185,11 @@ export default function NewClientPage() {
               placeholder="502XXXXXXXX"
               className={INPUT}
             />
-            <p className="text-gray-600 text-xs mt-1">Donde el cliente recibe los resúmenes diarios</p>
+            <p className="text-stone-400 dark:text-stone-600 text-xs mt-1">Donde el cliente recibe los resúmenes diarios</p>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1.5">Número WA Business</label>
+            <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">Número WA Business</label>
             <input
               type="text"
               value={form.wa_phone_number}
@@ -200,7 +200,7 @@ export default function NewClientPage() {
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1.5">Phone Number ID (Meta)</label>
+            <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">Phone Number ID (Meta)</label>
             <input
               type="text"
               value={form.wa_phone_number_id}
@@ -208,11 +208,11 @@ export default function NewClientPage() {
               placeholder="123456789012345"
               className={INPUT}
             />
-            <p className="text-gray-600 text-xs mt-1">Identifica qué webhook pertenece a este cliente</p>
+            <p className="text-stone-400 dark:text-stone-600 text-xs mt-1">Identifica qué webhook pertenece a este cliente</p>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1.5">Cuenta publicitaria Meta</label>
+            <label className="block text-sm text-stone-600 dark:text-stone-400 mb-1.5">Cuenta publicitaria Meta</label>
             <input
               type="text"
               value={form.meta_ad_account}
@@ -233,14 +233,14 @@ export default function NewClientPage() {
           <button
             type="button"
             onClick={() => router.back()}
-            className="flex-1 py-2.5 rounded-lg border border-gray-700 text-gray-300 hover:text-white text-sm transition-colors"
+            className="flex-1 py-2.5 rounded-lg border border-stone-300 text-stone-600 hover:text-stone-900 dark:border-stone-700 dark:text-stone-300 dark:hover:text-white text-sm transition-colors"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={loading}
-            className="flex-1 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:bg-indigo-800 text-white text-sm font-medium transition-colors"
+            className="flex-1 py-2.5 rounded-lg bg-brand hover:bg-brand-hover disabled:opacity-60 text-white text-sm font-medium transition-colors"
           >
             {loading ? 'Creando...' : 'Crear cliente'}
           </button>

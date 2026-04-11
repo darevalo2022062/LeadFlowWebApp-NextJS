@@ -27,12 +27,12 @@ export default async function AdminPage() {
     <div className="space-y-6 max-w-4xl">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-white text-xl font-semibold">Clientes</h2>
-          <p className="text-gray-400 text-sm mt-0.5">{clients?.length || 0} clientes en total</p>
+          <h2 className="text-stone-900 dark:text-white text-xl font-semibold">Clientes</h2>
+          <p className="text-stone-400 text-sm mt-0.5">{clients?.length || 0} clientes en total</p>
         </div>
         <Link
           href="/admin/new-client"
-          className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
+          className="bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -41,13 +41,13 @@ export default async function AdminPage() {
         </Link>
       </div>
 
-      <div className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+      <div className="bg-white border border-stone-200 dark:bg-stone-900 dark:border-stone-800 rounded-xl overflow-hidden">
         {!clients || clients.length === 0 ? (
           <div className="text-center py-16">
-            <p className="text-gray-500 text-sm mb-4">No hay clientes aún</p>
+            <p className="text-stone-500 text-sm mb-4">No hay clientes aún</p>
             <Link
               href="/admin/new-client"
-              className="text-indigo-400 hover:text-indigo-300 text-sm transition-colors"
+              className="text-brand hover:text-brand-hover text-sm transition-colors"
             >
               Agregar primer cliente →
             </Link>
@@ -55,28 +55,28 @@ export default async function AdminPage() {
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b border-gray-800">
-                <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase tracking-wide">Negocio</th>
-                <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase tracking-wide">Plan</th>
-                <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase tracking-wide">Estado</th>
-                <th className="text-left px-4 py-3 text-xs text-gray-500 font-medium uppercase tracking-wide">Acciones</th>
+              <tr className="border-b border-stone-200 dark:border-stone-800">
+                <th className="text-left px-4 py-3 text-xs text-stone-500 dark:text-stone-500 font-medium uppercase tracking-wide">Negocio</th>
+                <th className="text-left px-4 py-3 text-xs text-stone-500 dark:text-stone-500 font-medium uppercase tracking-wide">Plan</th>
+                <th className="text-left px-4 py-3 text-xs text-stone-500 dark:text-stone-500 font-medium uppercase tracking-wide">Estado</th>
+                <th className="text-left px-4 py-3 text-xs text-stone-500 dark:text-stone-500 font-medium uppercase tracking-wide">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-800">
+            <tbody className="divide-y divide-stone-200 dark:divide-stone-800">
               {clients.map((client) => (
-                <tr key={client.id} className="hover:bg-gray-800/50 transition-colors">
+                <tr key={client.id} className="hover:bg-stone-50 dark:hover:bg-stone-800/50 transition-colors">
                   <td className="px-4 py-3">
-                    <p className="text-white text-sm font-medium">{client.business_name}</p>
-                    <p className="text-gray-500 text-xs">{client.contact_email || '—'}</p>
+                    <p className="text-stone-900 dark:text-white text-sm font-medium">{client.business_name}</p>
+                    <p className="text-stone-400 dark:text-stone-500 text-xs">{client.contact_email || '—'}</p>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="text-gray-300 text-sm">{PLAN_LABELS[client.plan]}</span>
+                    <span className="text-stone-700 dark:text-stone-300 text-sm">{PLAN_LABELS[client.plan]}</span>
                   </td>
                   <td className="px-4 py-3">
                     <span className={`text-xs px-2 py-1 rounded font-medium ${
                       client.status === 'active' ? 'bg-green-500/10 text-green-400' :
                       client.status === 'paused' ? 'bg-yellow-500/10 text-yellow-400' :
-                      'bg-gray-700 text-gray-400'
+                      'bg-stone-700 text-stone-400'
                     }`}>
                       {STATUS_LABELS[client.status]}
                     </span>
@@ -84,7 +84,7 @@ export default async function AdminPage() {
                   <td className="px-4 py-3">
                     <Link
                       href={`/admin/${client.id}`}
-                      className="text-indigo-400 hover:text-indigo-300 text-sm transition-colors"
+                      className="text-brand hover:text-brand-hover text-sm transition-colors"
                     >
                       Ver →
                     </Link>
